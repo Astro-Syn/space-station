@@ -285,3 +285,90 @@
     padding-bottom: 1em;
   }
 }
+/* ───────────── connection problems ───────────── */
+
+
+.apod-status {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 0.9rem;
+    padding: 2rem;
+    text-align: center;
+}
+
+.apod-status-label {
+    margin: 0;
+    font-size: 0.8rem;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    color: #ff7a5c;
+}
+
+.apod-status-text {
+    margin: 0;
+    max-width: 26rem;
+    font-family: "Geo", "Oxanium", monospace;
+    color: var(--text-dim, #ccdee4);
+}
+
+.apod-retry {
+    padding: 0.75rem 1.4rem;
+    border: none;
+    background: var(--accent, #81EC86);
+    color: black;
+    font-family: "Oxanium", monospace;
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    cursor: pointer;
+    clip-path: polygon(0 0, calc(100% - 12px) 0, 100% 12px, 100% 100%, 12px 100%, 0 calc(100% - 12px));
+}
+
+.apod-retry:hover {
+    background: #a6f5aa;
+}
+
+.apod-retry.small {
+    flex-shrink: 0;
+    padding: 0.4rem 0.9rem;
+    font-size: 0.65rem;
+}
+
+
+.apod-banner {
+    position: absolute;
+    top: 0.75rem;
+    left: 50%;
+    z-index: 10;
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    width: min(46rem, calc(100% - 2rem));
+    padding: 0.55rem 0.6rem 0.55rem 1rem;
+    transform: translateX(-50%);
+    background: rgba(40, 14, 6, 0.88);
+    border: 1px solid rgba(255, 122, 92, 0.5);
+    font-size: 0.78rem;
+    line-height: 1.4;
+    color: #ffd2c4;
+}
+
+.apod-credit {
+    margin-top: 0.75rem !important;
+    font-size: 0.75rem;
+    letter-spacing: 0.1em;
+    opacity: 0.7;
+}
+
+.apod-open {
+    display: block;
+    padding: 2rem;
+    color: var(--accent, #81EC86);
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    text-decoration: none;
+}

@@ -1,357 +1,704 @@
-.mars-container {
-    margin-top: 3%;
+.mw-page {
+    --mars: #e2734a;
+    --mars-soft: rgba(226, 115, 74, 0.18);
+    --panel-cut: polygon(0 0, calc(100% - 18px) 0, 100% 18px, 100% 100%, 18px 100%, 0 calc(100% - 18px));
+
+    box-sizing: border-box;
     display: flex;
     flex-direction: column;
-    height: 75vh;
-    width: 80vw;
-    padding: 1em;
-    gap: 1em;
-    overflow: hidden;
-
-}
-
-.mars-content {
-    display: flex;
-    flex-direction: row;
+    gap: 1.25rem;
     flex: 1;
-    gap: 1em;
-}
-
-
-.mars-visual {
-    flex: 1;
-    display: flex;
-    flex-direction: column;
-    overflow: hidden;
-    background-image: url('/Images/mars2.png');
-    background-size: cover;
-    background-position: 90%;
-    justify-content: center;
-}
-
-.mars-header {
-    display: flex;
-    align-items: end;
-    background-image: url('/Images/grid.png');
-    background-size: cover;
-    padding: 0.5em;
-    height: 10vh;
-    border-bottom: 1px solid white;
-}
-
-.mars-header h2 {
-    font-size: 5em;
-    font-weight: 200;
-    color: white;
-    background: rgba(0, 0, 0, 0.527);
-    text-shadow: 5px 5px 20px black;
-    margin: 0;
-}
-
-.mars-art {
-    position: relative;
-    flex: 1;
-    overflow: hidden;
-}
-
-.mars-art img {
+    min-height: 0;
     width: 100%;
-    height: 100%;
-    object-fit: cover;
-}
-
-.mars-overlay {
-    position: absolute;
-    inset: 0;
-    background: rgba(0, 0, 0, 0.6);
-}
-
-/* RIGHT SIDE */
-.mars-info {
-    flex: 1;
-    display: flex;
-    flex-direction: column;
-    border-radius: 1em;
-    overflow: hidden;
-}
-
-.mars-title {
-    position: relative;
-    padding: 1em;
-    border-bottom: 1px solid white;
-    background: rgba(0,0,0,0.2);
-}
-
-.mars-title h2 {
-    font-size: 3.8em;
-    font-weight: 200;
-    color: white;
-    text-shadow: 5px 5px 20px black;
-    margin: 0;
-    padding: 0;
-}
-
-.mars-title p {
-    color: var(--color4);
-    letter-spacing: 0.3em;
-}
-
-.sol-deco {
-    color: white;
-    font-size: large;
-    font-weight:900;
-    letter-spacing: 1px;
-}
-
-/* DATA GRID */
-.mars-data {
-    margin-top: 2em;
-    flex: 1;
-    display: flex;
-    flex-direction: column;
-    gap: 1em;
-    padding: 1em;
+    padding: 1.5rem 3rem 1.75rem;
     overflow-y: auto;
-    background: rgba(0,0,0,0.15);
-    backdrop-filter: blur(6px);
+    overflow-x: hidden;
+    color: var(--color5);
+    scrollbar-width: thin;
+    scrollbar-color: var(--line) transparent;
 }
 
-.data-card {
-    background-image: url('/Images/line-texture.jpg');
-    background-size: cover;
-    border: 1px solid rgba(255,255,255,0.15);
-    border-radius: 0.5em;
-    padding: 1em;
+.mw-page *,
+.mw-page *::before,
+.mw-page *::after {
+    box-sizing: border-box;
+}
+
+/* ───────────── header ───────────── */
+
+.mw-header {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 1.5rem;
+    flex-wrap: wrap;
+    animation: mwRise 0.6s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.mw-eyebrow {
+    margin: 0 0 0.35rem;
+    font-size: 0.68rem;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    color: var(--mars);
+}
+
+.mw-title {
+    margin: 0;
+    font-size: clamp(2.2rem, 4.5vw, 3.6rem);
+    font-weight: 300;
+    line-height: 1;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    color: white;
+}
+
+.mw-sub {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.4rem 1.1rem;
+    margin: 0.75rem 0 0;
+    font-size: 0.78rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--text-dim);
+}
+
+.mw-sol-tag {
+    padding: 0.2rem 0.7rem 0.2rem 0.5rem;
+    background: var(--mars);
+    color: black;
+    font-weight: 600;
+    clip-path: polygon(0 0, 100% 0, calc(100% - 8px) 100%, 0 100%);
+}
+
+.mw-header-side {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 0.6rem;
+}
+
+.mw-unit {
+    display: flex;
+    border: 1px solid var(--line-strong);
+}
+
+.mw-unit button {
+    padding: 0.35rem 0.8rem;
+    border: none;
+    background: transparent;
+    color: var(--text-dim);
+    font-family: "Oxanium", monospace;
+    font-size: 0.78rem;
+    letter-spacing: 0.1em;
+    cursor: pointer;
+    transition: color 0.2s ease, background-color 0.2s ease;
+}
+
+.mw-unit button:hover {
+    color: white;
+}
+
+.mw-unit button.active {
+    background: var(--color5);
+    color: black;
+    font-weight: 600;
+}
+
+.mw-feed {
+    display: flex;
+    align-items: center;
+    gap: 0.45rem;
+    font-size: 0.6rem;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: var(--text-dim);
+}
+
+.mw-feed-dot {
+    width: 6px;
+    height: 6px;
+    background: var(--mars);
+    animation: mwBlink 1.6s steps(2) infinite;
+}
+
+/* ───────────── main grid ───────────── */
+
+.mw-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+    gap: 1.1rem;
+    flex: 1 0 auto;
+}
+
+/* planet panel */
+.mw-visual {
     position: relative;
+    min-height: 20rem;
     overflow: hidden;
-    font-family: "Geo", monospace;
-    opacity: 0;
-    width: 80%;
-    transform: translateX(60px) scale(0.9);
-    animation: fadeIn 0.6s ease-in forwards;
-  
+    background:
+        linear-gradient(90deg, rgba(0, 0, 0, 0.75) 0%, rgba(0, 0, 0, 0.15) 55%, rgba(0, 0, 0, 0.45) 100%),
+        url('/Images/mars2.png') 85% center / cover no-repeat,
+        black;
+    clip-path: var(--panel-cut);
+    animation: mwFade 0.8s ease both;
 }
 
 
-.data-card:nth-child(1) {
-    animation-delay: 0.2s;
-}
-
-.data-card:nth-child(2) {
-    animation-delay: 0.4s;
-}
-
-.data-card:nth-child(3) {
-    animation-delay: 0.6s;
-}
-
-
-.data-card::before {
+.mw-visual::after {
     content: "";
     position: absolute;
     inset: 0;
-    background: rgba(19, 2, 0, 0.849);
+    background: var(--line-strong);
+    clip-path: var(--panel-cut);
+    -webkit-mask:
+        linear-gradient(#000 0 0) content-box,
+        linear-gradient(#000 0 0);
+    -webkit-mask-composite: xor;
+    mask:
+        linear-gradient(#000 0 0) content-box exclude,
+        linear-gradient(#000 0 0);
+    padding: 1px;
+    pointer-events: none;
 }
 
-.data-card h3 {
-    position: relative;
-    font-size: 1.5em;
-    color: white;
-    letter-spacing: 1px;
-    margin: 0 0 0.5em;
+.mw-visual-grid {
+    position: absolute;
+    inset: 0;
+    background-image:
+        repeating-linear-gradient(0deg, rgba(204, 222, 228, 0.07) 0 1px, transparent 1px 40px),
+        repeating-linear-gradient(90deg, rgba(204, 222, 228, 0.07) 0 1px, transparent 1px 40px);
+    -webkit-mask-image: linear-gradient(90deg, black 0%, transparent 70%);
+    mask-image: linear-gradient(90deg, black 0%, transparent 70%);
 }
 
-.data-card p {
-    position: relative;
+/* scan line sweeping down the panel */
+.mw-visual-grid::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    height: 2px;
+    background: linear-gradient(90deg, transparent, var(--mars), transparent);
+    opacity: 0.6;
+    animation: mwScan 5s linear infinite;
+}
+
+.mw-reticle {
+    position: absolute;
+    top: 50%;
+    left: 62%;
+    width: clamp(6rem, 14vw, 10rem);
+    aspect-ratio: 1;
+    transform: translate(-50%, -50%);
+    border: 1px dashed rgba(226, 115, 74, 0.55);
+    border-radius: 50%;
+    animation: mwSpin 30s linear infinite;
+}
+
+.mw-reticle span {
+    position: absolute;
+    inset: 30%;
+    border: 1px solid var(--mars);
+    border-radius: 50%;
+}
+
+.mw-reticle::before,
+.mw-reticle::after {
+    content: "";
+    position: absolute;
+    background: rgba(226, 115, 74, 0.55);
+}
+
+.mw-reticle::before { left: 50%; top: -12%; bottom: -12%; width: 1px; }
+.mw-reticle::after { top: 50%; left: -12%; right: -12%; height: 1px; }
+
+.mw-visual-readout {
+    position: absolute;
+    top: 1.1rem;
+    left: 1.25rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+    font-size: 0.65rem;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
     color: var(--color5);
-    font-size: 1.3em;
+}
+
+.mw-visual-readout span:first-child {
+    color: var(--mars);
+}
+
+.mw-visual-readout.bottom {
+    top: auto;
+    bottom: 1.1rem;
+}
+
+/* stat cards */
+.mw-stats {
+    display: flex;
+    flex-direction: column;
+    gap: 1.1rem;
+    min-height: 0;
+}
+
+.mw-card {
+    position: relative;
+    flex: 1;
+    padding: 1rem 1.25rem 1.1rem;
+    background: var(--line);
+    clip-path: var(--panel-cut);
+    isolation: isolate;
+    animation: mwSlide 0.5s var(--d, 0ms) cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.mw-card::before {
+    content: "";
+    position: absolute;
+    inset: 1px;
+    background:
+        linear-gradient(135deg, rgba(226, 115, 74, 0.08), transparent 45%),
+        rgba(6, 8, 8, 0.88);
+    clip-path: var(--panel-cut);
+    z-index: -1;
+}
+
+/* accent bar on the top edge */
+.mw-card::after {
+    content: "";
+    position: absolute;
+    top: 1px;
+    left: 1px;
+    width: 2.5rem;
+    height: 2px;
+    background: var(--mars);
+}
+
+.mw-card-code {
+    position: absolute;
+    top: 1rem;
+    right: 1.5rem;
+    font-size: 0.6rem;
+    letter-spacing: 0.22em;
+    color: var(--text-dim);
+}
+
+.mw-card-title {
+    margin: 0 0 0.4rem;
+    font-size: 0.72rem;
+    font-weight: 500;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    color: var(--mars);
+}
+
+.mw-value {
+    display: flex;
+    align-items: baseline;
+    gap: 0.5rem;
     margin: 0;
+    font-size: clamp(1.8rem, 3vw, 2.4rem);
+    font-weight: 300;
+    line-height: 1.1;
+    color: white;
 }
 
+.mw-value.small {
+    font-size: clamp(1.6rem, 2.6vw, 2rem);
+}
 
-@keyframes fadeIn {
-    0% {
-        transform: scale(0.8);
-        opacity: 0;
+.mw-value span {
+    font-size: 0.75rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--text-dim);
+}
+
+.mw-range {
+    position: relative;
+    height: 10px;
+    margin: 0.8rem 0 0.45rem;
+}
+
+.mw-range-track {
+    position: absolute;
+    top: 4px;
+    left: 0;
+    right: 0;
+    height: 2px;
+    background: linear-gradient(90deg, #488DB4, var(--color5), var(--mars));
+    opacity: 0.8;
+}
+
+.mw-range-marker {
+    position: absolute;
+    top: 0;
+    width: 10px;
+    height: 10px;
+    background: white;
+    transform: translateX(-50%) rotate(45deg);
+    box-shadow: 0 0 6px rgba(255, 255, 255, 0.5);
+    transition: left 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.mw-minmax {
+    display: flex;
+    justify-content: space-between;
+    gap: 0.5rem;
+    margin: 0;
+    font-family: "Geo", "Oxanium", monospace;
+    font-size: 0.88rem;
+    color: var(--text-dim);
+}
+
+.mw-minmax.column {
+    flex-direction: column;
+    gap: 0.15rem;
+    margin-top: 0.5rem;
+}
+
+.mw-nodata {
+    margin: 0.5rem 0 0;
+    color: var(--text-dim);
+}
+
+/* wind */
+.mw-wind {
+    display: flex;
+    align-items: center;
+    gap: 1.25rem;
+}
+
+.mw-compass {
+    width: 5.5rem;
+    height: 5.5rem;
+    flex-shrink: 0;
+}
+
+.mw-compass-ring {
+    fill: none;
+    stroke: var(--line-strong);
+    stroke-width: 1;
+}
+
+.mw-compass-ring.dashed {
+    stroke: var(--line);
+    stroke-dasharray: 2 3;
+}
+
+.mw-tick {
+    stroke: var(--line-strong);
+    stroke-width: 1;
+}
+
+.mw-tick.major {
+    stroke: var(--color5);
+}
+
+.mw-compass-label {
+    font-family: "Oxanium", monospace;
+    font-size: 7px;
+    fill: var(--text-dim);
+    text-anchor: middle;
+}
+
+.mw-needle {
+    transform-origin: 50px 50px;
+    transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.mw-needle-head {
+    fill: var(--mars);
+}
+
+.mw-needle-tail {
+    fill: var(--line-strong);
+}
+
+.mw-compass-core {
+    fill: white;
+}
+
+/* ───────────── sol history ───────────── */
+
+.mw-history {
+    flex-shrink: 0;
+    animation: mwRise 0.6s 0.2s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.mw-history-head {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    margin-bottom: 0.75rem;
+}
+
+.mw-history-label {
+    padding: 0.25em 2em 0.25em 0.6em;
+    background: var(--color5);
+    color: black;
+    font-family: "Geo", "Oxanium", monospace;
+    font-size: 0.95rem;
+    letter-spacing: 1px;
+    clip-path: polygon(0 0, 100% 0, calc(100% - 12px) 100%, 0 100%);
+}
+
+.mw-history-rule {
+    flex: 1;
+    height: 1px;
+    background: linear-gradient(to right, var(--line-strong), transparent);
+}
+
+.mw-sols {
+    display: grid;
+    grid-template-columns: repeat(7, minmax(0, 1fr));
+    gap: 0.6rem;
+}
+
+.mw-sol {
+    --cut: 10px;
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.2rem;
+    padding: 0.65rem 0.8rem 0.7rem;
+    border: none;
+    background: var(--line);
+    color: var(--color5);
+    font-family: "Oxanium", monospace;
+    text-align: left;
+    cursor: pointer;
+    isolation: isolate;
+    clip-path: polygon(0 0, calc(100% - var(--cut)) 0, 100% var(--cut), 100% 100%, 0 100%);
+    transition: background-color 0.2s ease;
+}
+
+.mw-sol::before {
+    content: "";
+    position: absolute;
+    inset: 1px;
+    background: rgba(6, 8, 8, 0.9);
+    clip-path: inherit;
+    z-index: -1;
+    transition: background-color 0.2s ease;
+}
+
+.mw-sol:hover {
+    background: var(--line-strong);
+}
+
+.mw-sol.active {
+    background: var(--mars);
+}
+
+.mw-sol.active::before {
+    background: rgba(40, 14, 6, 0.92);
+}
+
+.mw-sol:focus-visible,
+.mw-unit button:focus-visible {
+    outline: 1px dashed var(--mars);
+    outline-offset: 3px;
+}
+
+.mw-sol-id {
+    font-size: 0.72rem;
+    font-weight: 600;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: white;
+}
+
+.mw-sol.active .mw-sol-id {
+    color: var(--mars);
+}
+
+.mw-sol-date {
+    font-size: 0.62rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--text-dim);
+}
+
+.mw-sol-temps {
+    display: flex;
+    gap: 0.6rem;
+    margin-top: 0.25rem;
+    font-family: "Geo", "Oxanium", monospace;
+    font-size: 0.95rem;
+}
+
+.mw-sol-temps .hi { color: white; }
+.mw-sol-temps .lo { color: #85C4E4; }
+
+/* ───────────── loading / error ───────────── */
+
+.mw-status {
+    align-items: center;
+    justify-content: center;
+    gap: 1rem;
+    text-align: center;
+}
+
+.mw-status-label {
+    font-size: 0.8rem;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    color: var(--mars);
+    animation: mwBlink 1.2s steps(2) infinite;
+}
+
+.mw-status-label.mw-error {
+    animation: none;
+}
+
+.mw-status-text {
+    margin: 0;
+    color: var(--text-dim);
+}
+
+.mw-loader {
+    position: relative;
+    width: min(16rem, 70%);
+    height: 2px;
+    overflow: hidden;
+    background: var(--line);
+}
+
+.mw-loader span {
+    position: absolute;
+    inset: 0;
+    width: 35%;
+    background: var(--mars);
+    animation: mwLoad 1.1s ease-in-out infinite;
+}
+
+/* ───────────── animations ───────────── */
+
+@keyframes mwRise {
+    from { opacity: 0; transform: translateY(14px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes mwSlide {
+    from { opacity: 0; transform: translateX(24px); }
+    to { opacity: 1; transform: translateX(0); }
+}
+
+@keyframes mwFade {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+@keyframes mwBlink {
+    0% { opacity: 1; }
+    100% { opacity: 0.25; }
+}
+
+@keyframes mwSpin {
+    to { transform: translate(-50%, -50%) rotate(360deg); }
+}
+
+@keyframes mwScan {
+    from { top: 0; }
+    to { top: 100%; }
+}
+
+@keyframes mwLoad {
+    from { transform: translateX(-100%); }
+    to { transform: translateX(300%); }
+}
+
+/* ───────────── responsive ───────────── */
+
+@media (max-width: 1100px) {
+    .mw-grid {
+        grid-template-columns: 1fr;
     }
 
+    .mw-visual {
+        min-height: 13rem;
+    }
 
-    100% {
-        transform: scale(1);
-        opacity: 1;
+    .mw-stats {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
     }
 }
 
-@media screen and (max-width: 1536px) {
-
-    .mars-header {
-        align-items: start;
-        flex-wrap: wrap;
-        height: 35vh;
+@media (max-width: 900px) {
+    .mw-page {
+        padding: 1.25rem 1.5rem 2rem;
     }
 
-    .mars-header h2 {
-        font-size: 4em;
+    .mw-stats {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
     }
 
-    .mars-title h2 {
-        font-size: 3em;
+    .mw-card-wind {
+        grid-column: 1 / -1;
     }
 
-    .mars-scroll{
-        display: flex;
-        flex-direction: column;
-        gap: 1em;
-       
+    /* sols become a swipeable strip */
+    .mw-sols {
+        grid-template-columns: none;
+        grid-auto-flow: column;
+        grid-auto-columns: minmax(6.5rem, 1fr);
+        overflow-x: auto;
+        scroll-snap-type: x mandatory;
+        padding-bottom: 0.4rem;
+        scrollbar-width: thin;
+        scrollbar-color: var(--line) transparent;
     }
 
+    .mw-sol {
+        scroll-snap-align: start;
+    }
 }
 
-@media screen and (max-width: 1285px) {
-        .mars-data {
-        position: relative;
-        margin-top: 1em;
-        height: 20vh;
-        background: none;
-        backdrop-filter: none;
-        overflow: hidden;
+@media (max-width: 600px) {
+    .mw-page {
+        padding: 1rem 1.1rem 2.5rem;
+        gap: 1rem;
     }
 
-
-
-    .mars-scroll{
-        display: flex;
-        flex-direction: column;
-        gap: 1em;
-        transition: transform 8s linear;
-        will-change: transform;
+    .mw-header {
+        align-items: flex-start;
     }
 
-    .mars-data:hover  .mars-scroll {
-        transform: translateY(-200px)
-    }
-
-}
-
-@media screen and (max-width: 768px){
-
-.mars-visual,
-.mars-info,
-.mars-title,
-.mars-data {
-    width: 100%;
-}
- 
-
-.mars-title,
-.mars-data {
-    padding-left: 1em;
-    padding-right: 1em;
-}
-
-
-
-.mars-container {
-        background-image: url('/Images/mars2.png');
-        background-repeat: no-repeat;
-        background-position: 100% 100%;
-        margin-top: 1em;
-        height: 80vh;
-        padding: 0;
-        border-radius: 0.3em;
-        border: 1px solid white;
-    }
-
-    .mars-content {
-        flex-direction: column;
-        gap: 0;
-        
-    }
-
-    .mars-visual {
-        flex: 1;
-        padding: 0.5em;
-        margin-top: 2em;
-        align-items: end;
-        justify-content: end;
-        background: none;
-    }
-
-    .mars-header {
-        width: 100%;
-        background-size: cover;
-        margin-top: 2.2em;
+    .mw-header-side {
+        flex-direction: row;
         align-items: center;
-        justify-content: center;
-        text-align: center;
-        height: 20vh;
-        background-repeat: repeat-y;
-        background-position: 100% 100%;
+        gap: 1rem;
     }
 
-    .mars-header h2 {
-        padding-bottom: 1em;
-        background: none;
-    }
-  
-    .mars-title {
-         align-items: center;
-        justify-content: center;
-        text-align: center;
+    .mw-sub {
+        font-size: 0.68rem;
     }
 
-    .mars-info {
-        flex: 2;
+    .mw-visual {
+        min-height: 11rem;
+    }
+
+    .mw-stats {
+        grid-template-columns: 1fr;
+    }
+
+    .mw-card-code {
+        right: 1.25rem;
     }
 }
 
-@media screen and (max-width: 480px){
-    .mars-container {
-        width: 93vw;
-        height: 100vh;
-        overflow-y: auto;
-        margin: 0;
-    }
-
-    .mars-visual{
-        margin: 0;
-    }
-
-    .mars-header {
-        
-        height: 25vh;   
-        position: relative;
-        margin: 0;    
-    }
-
-    .mars-header::before {
-        content: "";
-        position: absolute;
-        width: 100%;
-        height: 100%;
-        background: rgba(14, 0, 0, 0.664);
-        
-    }
-
-
-    .mars-header h2 {
-        font-size: 3em;
-        z-index: 2;
-    }
-
-    .mars-title h2 {
-        font-size: 1.5em;
-    }
-
-    .mars-scroll{
-        display: flex;
-        flex-direction: column;
-        gap: 1em;
-        transition: none;
-        
-    }
-
-    .mars-data:hover  .mars-scroll {
-        transform: none;
+@media (prefers-reduced-motion: reduce) {
+    .mw-page *,
+    .mw-page *::before,
+    .mw-page *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
     }
 }
